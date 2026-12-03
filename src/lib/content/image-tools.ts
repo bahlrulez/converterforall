@@ -250,28 +250,20 @@ export const imageToolsContent: Record<string, { sections: { title: string, cont
     disableAutoEnrich: true,
     sections: [
       {
-        title: "Free Online Passport Photo Maker",
-        content: "<p>Our online passport photo maker crops an existing portrait or selfie to common passport and visa aspect ratios directly in your browser. It runs in your browser without sending your photos to a conversion server, lets you select <strong>2x2 inch</strong> (US passport and Indian Visa/OCI) or <strong>35x45mm</strong> (Indian domestic passport, UK, Schengen, and Australian visas) crop ratios, and optionally replaces the background with solid White, Light Blue, Light Gray, or Deep Red.</p>"
+        title: "How to Make a Passport Size Photo Online",
+        content: "<ol><li><strong>Upload a Clear Portrait Photo:</strong> Drop or select a front-facing JPG, PNG, or WebP photo (or use your camera) taken with even lighting on your face.</li><li><strong>Replace Background (Optional):</strong> Use the built-in background removal tool to swap room backgrounds for solid <strong>White</strong>, <strong>Light Blue</strong>, <strong>Light Gray</strong>, or <strong>Deep Red</strong>—or keep your original background.</li><li><strong>Select Standard Passport Size &amp; Crop:</strong> Pick <strong>India / EU / UK (35×45mm)</strong> or <strong>US / India OCI (2×2 in)</strong>, adjust the Zoom slider, and align your head and shoulders inside the frame.</li><li><strong>Generate &amp; Save JPG:</strong> Click <strong>Generate Passport Photo</strong> to export a high-quality cropped <strong>JPG</strong> image ready for online portals or photo lab printing.</li></ol>"
       },
       {
-        title: "How does background replacement work?",
-        content: "<p>The tool runs our on-device ISNet background segmentation model inside your browser to separate your portrait from the room background and place a solid color behind you. Because segmentation and canvas cropping execute inside browser memory, your portrait does not go to an external photo-editing API.</p>"
-      },
-      {
-        title: "Step-by-step guide to a clean photo",
-        content: "<ol><li><strong>Select a portrait:</strong> Choose a clear, evenly lit front-facing photo from your device or webcam.</li><li><strong>Replace background color (optional):</strong> Run background removal and pick solid White, Light Blue, Light Gray, or Deep Red if needed.</li><li><strong>Choose size preset:</strong> Select 2x2 inches or 35x45mm aspect framing.</li><li><strong>Crop &amp; center:</strong> Position your head and shoulders inside the frame and click download to save your JPG copy.</li></ol>"
-      },
-      {
-        title: "Practical uses",
-        content: "<ul><li><strong>Passport Renewals:</strong> Preparing portraits on plain white or off-white backgrounds.</li><li><strong>Online Visa Portals:</strong> Cropping headshots toward official aspect guidelines before checking exact portal KB/pixel specs.</li><li><strong>Student &amp; Work IDs:</strong> Standardizing portraits for badges and application profiles.</li></ul>"
+        title: "Why Use This Online Passport Photo Maker?",
+        content: "<ul><li><strong>Accurate Digital &amp; Print Proportions:</strong> Crops portraits to standard 35×45 mm and 2×2 inch aspect ratios.</li><li><strong>Optional On-Device Background Cleanup:</strong> Runs ISNet background segmentation inside browser memory to place a clean solid color behind your portrait.</li><li><strong>Browser-Side Editing:</strong> Cropping and background removal run inside your browser so your personal photos stay on your device without server conversion uploads or watermarks.</li></ul>"
       },
       {
         title: "Frequently Asked Questions",
         content: `
-          <p><strong>Q: Are my passport photos uploaded to a conversion server?</strong><br>A: No. Cropping and optional background segmentation run in your browser memory without uploading your portrait to a conversion API.</p>
-          <p><strong>Q: What preset do I choose for a US Passport or Indian Visa/OCI?</strong><br>A: Select the 2x2 inch (square) preset, then confirm current official pixel and file-size rules before submitting.</p>
-          <p><strong>Q: What preset matches Indian domestic passports and Schengen Visas?</strong><br>A: The 35x45mm aspect ratio aligns with Indian domestic passports, UK passports, and Schengen visa applications.</p>
-          <p><strong>Q: Can I print or adjust the KB size afterward?</strong><br>A: Yes. The tool exports a JPG photo you can print or pass through a photo compressor if an online portal specifies a tight KB limit.</p>
+          <p><strong>Q: What is the standard passport photo size in India?</strong><br>A: The standard aspect ratio for Indian passports, PAN cards, Aadhaar updates, and most government applications is <strong>3.5 cm × 4.5 cm</strong> (35×45 mm), while US passport and Indian Visa/OCI forms typically require <strong>2 × 2 inches</strong> (1:1 square).</p>
+          <p><strong>Q: How do I print multiple passport photos on a 4×6 sheet?</strong><br>A: This tool exports a single cropped 35×45 mm or 2×2 inch JPG photograph. After downloading your cropped JPG, you can arrange multiple copies on a 4×6 inch canvas in your photo editor or operating-system print dialog and print at 100% scale (no fit-to-page scaling).</p>
+          <p><strong>Q: What rules should I follow when taking a passport photo at home?</strong><br>A: Stand in front of a plain white or light wall facing natural daylight, keep a neutral expression with both eyes open and ears visible, and avoid shadows behind your head or glare on eyeglasses.</p>
+          <p><strong>Q: How do I reduce the passport photo file size to 20 KB–50 KB for an online exam form?</strong><br>A: After cropping your passport photo here, open our <a href="/exam-photo-resizer" class="text-blue-600 dark:text-blue-400 hover:underline font-medium">Exam Photo Resizer</a> to compress the JPG toward the exact KB limit required by your exam portal.</p>
         `
       }
     ]
