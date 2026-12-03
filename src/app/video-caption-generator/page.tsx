@@ -83,70 +83,55 @@ const softwareAppSchema = {
   }
 };
 
-const qaList = [
+interface QAItem {
+  question: string;
+  answer: string;
+  link?: {
+    href: string;
+    prefix: string;
+    label: string;
+    suffix: string;
+  };
+}
+
+const qaList: QAItem[] = [
   {
-    question: "Is it free?",
-    answer: "Yes. Caption Studio is completely free to use. There are no paid subscriptions, no account or email required, no hidden credit cards, and no watermark added to your exported videos."
+    question: "Is the video caption generator free without watermarks?",
+    answer: "Yes. Caption Studio is free to use with no account, no sign-up, and no watermarks stamped onto your exported MP4 videos."
   },
   {
-    question: "Does it upload files to a server?",
-    answer: "No. Most of our tools run directly inside your browser so your documents stay on your device. For complex conversions that need temporary cloud processing, files are handled in temporary memory without permanent server storage. Caption Studio runs video decoding, speech recognition, and MP4 encoding locally on your computer."
+    question: "Are my video files uploaded to a cloud server?",
+    answer: "No. Video decoding, speech-to-text transcription (using WebGPU with a WebAssembly fallback), caption rendering, and MP4 encoding run directly inside your browser so your footage stays on your device."
+  },
+  {
+    question: "Why does the first run download AI model files?",
+    answer: "Because speech recognition executes locally in your browser rather than on a remote server, your browser downloads the Whisper model weights once during the first run and caches them locally so later captioning runs start faster."
+  },
+  {
+    question: "Can I edit timestamps, style captions, or convert SRT and VTT subtitle files?",
+    answer: "Yes. You can click any caption line in the sidebar to edit text, split phrases, adjust start and end timestamps, and style text before exporting a burned-in H.264 MP4 video. If you already have standalone Subtitle Converter for .srt, .vtt, and .sbv files, you can open it directly.",
+    link: {
+      prefix: "Yes. You can click any caption line in the sidebar to edit text, split phrases, adjust start and end timestamps, and style text before exporting a burned-in H.264 MP4 video. If you already have standalone ",
+      href: "/subtitle-converter",
+      label: "Subtitle Converter",
+      suffix: " for .srt, .vtt, and .sbv files, you can open it directly."
+    }
   },
   {
     question: "What languages are supported?",
-    answer: "Caption Studio supports automatic speech recognition for Hindi (rendering in accurate Devanagari script), English, and conversational code-mixed speech (Hinglish). The underlying Whisper engine also supports multilingual transcription, and you can edit any words directly in the sidebar editor before exporting."
-  },
-  {
-    question: "What is a free video caption generator?",
-    answer: "A free video caption generator is a tool that analyzes the audio track of your video, transcribes spoken words into written text, and calculates synchronized timestamps for every phrase. Caption Studio runs directly in your browser, allowing you to edit the text, customize colors and fonts, and download an MP4 video with hardcoded captions without requiring paid subscriptions or accounts."
-  },
-  {
-    question: "How can I add captions to a video for free?",
-    answer: "Upload your video file (up to 60 seconds) into the studio area above. The speech recognition model generates timestamped subtitle segments automatically. Review the lines in the editor, tweak any words if needed, pick your preferred styling preset, and click 'Export MP4' to download your captioned video."
+    answer: "Caption Studio includes language options for English, Auto-detect, Hindi (Devanagari script), Punjabi, Spanish, French, and German, and handles everyday mixed speech (such as Hinglish). You can edit any generated text in the sidebar before exporting."
   },
   {
     question: "What is the difference between captions and subtitles?",
-    answer: "Captions and subtitles are often used interchangeably in everyday searches. Technically, subtitles translate or transcribe spoken dialogue for viewers who understand the language or prefer reading along. Closed captions also include sound cues for deaf or hard-of-hearing viewers. Caption Studio generates visible, burned-in subtitles and captions that stay permanently on your exported video."
+    answer: "Captions and subtitles are often used interchangeably in everyday searches. Technically, subtitles transcribe or translate spoken dialogue for viewers, while closed captions also note sound cues for deaf or hard-of-hearing audiences. Caption Studio renders visible, burned-in captions onto your exported MP4 video."
   },
   {
-    question: "Can I generate Hindi subtitles automatically?",
-    answer: "Yes. The current pipeline is tailored for Hindi speech recognition and Devanagari script output. It utilizes embedded Unicode fonts (such as Poppins, Noto Sans Devanagari, and Mukta) so that Hindi matras, conjuncts, and halant characters render cleanly without broken glyphs."
+    question: "Can I use this for Instagram Reels, YouTube Shorts, and TikTok?",
+    answer: "Yes. Caption Studio supports vertical 9:16 clips, widescreen 16:9 videos, and square formats, and includes an optional Reels/TikTok safe-zone guide so captions are not covered by platform buttons."
   },
   {
-    question: "Can I generate English captions automatically?",
-    answer: "Yes. The underlying Whisper speech model transcribes spoken English clearly, as well as code-mixed speech (Hinglish) commonly spoken in modern social videos. You can review and adjust any English or mixed-language words in the text editor before exporting."
-  },
-  {
-    question: "Can I use this for Instagram Reels?",
-    answer: "Yes. Caption Studio fully supports vertical 9:16 video clips. You can also turn on the 'Show Reels/TikTok Safe Zones' toggle on the preview screen to make sure your subtitles are positioned away from the right-hand action buttons and bottom account handles."
-  },
-  {
-    question: "Can I use this for TikTok videos?",
-    answer: "Yes. You can import your TikTok-ready clips, generate synchronized subtitle lines, and drag the text to a comfortable viewing height that remains visible without getting covered by TikTok's on-screen user interface."
-  },
-  {
-    question: "Can I use this for YouTube Shorts?",
-    answer: "Yes. Vertical shorts benefit heavily from animated, high-contrast captions because many users scroll with low or muted volume. You can pick presets like Reels Bold with active yellow highlights to keep viewers engaged."
-  },
-  {
-    question: "Can I use this for Facebook videos?",
-    answer: "Yes. The studio works with both widescreen 16:9 videos and vertical/square clips, making it suitable for Facebook video posts, feeds, and Facebook Reels."
-  },
-  {
-    question: "Can I edit the captions if the AI gets a word wrong?",
-    answer: "Yes, and this is an important feature. Automatic speech recognition can occasionally misinterpret proper nouns, slang, or fast speech. The sidebar allows you to click any line, edit the wording, split long lines into punchy segments, or merge short fragments."
-  },
-  {
-    question: "Are the captions burned into the exported video?",
-    answer: "Yes. When you export, the browser uses an internal canvas renderer to draw the styled captions directly onto each video frame. The resulting MP4 file contains 'burned-in' subtitles that display automatically on all devices without needing separate .srt subtitle files."
-  },
-  {
-    question: "How long can the uploaded video be?",
-    answer: "Videos can be up to 60 seconds long. Because all audio decoding, neural speech inference, canvas rendering, and MP4 multiplexing run directly inside your browser tab, 60 seconds is the tested maximum duration to prevent browser tab memory limits from being exceeded."
-  },
-  {
-    question: "Which video formats are supported?",
-    answer: "You can load video files in MP4, WebM, and QuickTime MOV formats. The tool exports a standard, universally compatible H.264 MP4 video with synchronized AAC audio."
+    question: "How long can the uploaded video be, and which formats work?",
+    answer: "Videos can be up to 60 seconds long in MP4, WebM, M4V, or QuickTime MOV format. Keeping clips at 60 seconds or under helps audio decoding, AI transcription, and MP4 encoding complete reliably inside browser memory, exporting a standard H.264 MP4 with AAC audio."
   }
 ];
 
@@ -436,23 +421,23 @@ export default function VideoCaptionGeneratorPage() {
         <section className="mb-16 bg-white dark:bg-[#0a1128]/80 border border-slate-200/90 dark:border-slate-800 rounded-3xl p-8 sm:p-12 shadow-sm max-w-5xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-2">
-              How to generate captions for a video
+              How to Generate Video Captions Online (Free &amp; Local)
             </h2>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
-              A simple five-step workflow from raw clip to finished captioned video.
+              A four-step browser workflow from raw video clip to captioned MP4 without server uploads.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="flex flex-col items-center text-center p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800">
               <div className="w-10 h-10 rounded-xl bg-blue-600 text-white font-bold flex items-center justify-center text-sm mb-3 shadow-md shadow-blue-500/25">
                 1
               </div>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-1">
-                Upload your video
+                Select Your Video File
               </h3>
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Choose any MP4, WebM, or MOV video up to 60 seconds (or click &ldquo;Try with sample reel&rdquo;).
+                Drop or pick an MP4, MOV, WebM, or M4V video up to 60 seconds (or test with the built-in sample reel).
               </p>
             </div>
 
@@ -461,10 +446,10 @@ export default function VideoCaptionGeneratorPage() {
                 2
               </div>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-1">
-                Let AI transcribe speech
+                Pick Spoken Language
               </h3>
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                The on-device speech engine analyzes the audio track and generates synchronized subtitle segments.
+                Choose English, Auto-detect, Hindi, Punjabi, Spanish, French, or German before or during transcription.
               </p>
             </div>
 
@@ -473,40 +458,28 @@ export default function VideoCaptionGeneratorPage() {
                 3
               </div>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-1">
-                Review and edit captions
+                Run Local AI Transcription
               </h3>
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Click any line in the sidebar to correct names, adjust phrasing, or fine-tune start and end timestamps.
-              </p>
-            </div>
-
-            <div className="flex flex-col items-center text-center p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800">
-              <div className="w-10 h-10 rounded-xl bg-purple-600 text-white font-bold flex items-center justify-center text-sm mb-3 shadow-md shadow-purple-500/25">
-                4
-              </div>
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-1">
-                Choose style &amp; position
-              </h3>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Pick presets like Reels Bold or Minimal, customize colors, and drag subtitles to your preferred safe zone.
+                The Whisper model runs locally on your GPU/CPU (WebGPU with WASM fallback) so your video stays on your device.
               </p>
             </div>
 
             <div className="flex flex-col items-center text-center p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800">
               <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center text-sm mb-3 shadow-md shadow-emerald-500/25">
-                5
+                4
               </div>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-1">
-                Export captioned MP4
+                Edit, Style &amp; Export MP4
               </h3>
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Click Export MP4 to render hardcoded subtitles directly into your video and download the ready-to-share file.
+                Fix any words or timestamps in the sidebar, pick subtitle colors and safe zones, and export a watermark-free MP4.
               </p>
             </div>
           </div>
         </section>
 
-        {/* 6. PRIVACY & LOCAL ARCHITECTURE */}
+        {/* 6. KEY FEATURES & LOCAL ARCHITECTURE */}
         <section className="mb-16 max-w-4xl mx-auto">
           <div className="bg-white dark:bg-[#0a1128]/80 border border-slate-200/90 dark:border-slate-800 rounded-3xl p-6 sm:p-10 shadow-sm">
             <div className="flex items-center gap-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full mb-3 w-fit border border-emerald-500/20">
@@ -515,18 +488,26 @@ export default function VideoCaptionGeneratorPage() {
             </div>
 
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
-              Local video processing on your device
+              Key Features for Creators &amp; Editors
             </h2>
 
             <div className="space-y-4 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
-              <p>
-                Caption processing is designed to run in your browser, so your video can be processed on your device instead of being uploaded to a remote video-rendering service.
-              </p>
-              <p>
-                The video and audio tracks are decoded directly inside your browser tab using WebCodecs and WebGPU. Subtitle frames are rendered on an internal canvas and re-encoded into H.264 MP4 locally using Mediabunny.
-              </p>
-              <p>
-                The only external network requests occur during the initial one-time download of the AI speech model files and web fonts from public CDNs. Once downloaded, those weights remain cached in your browser storage for future captioning sessions.
+              <ul className="space-y-2.5 pl-1">
+                <li className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-emerald-500 shrink-0 mt-1" />
+                  <span><strong>No Server Uploads for Your Video:</strong> Video decoding, speech transcription (WebGPU/WASM), canvas caption rendering, and H.264 MP4 encoding all run inside your browser tab.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-emerald-500 shrink-0 mt-1" />
+                  <span><strong>Supports English, Hindi &amp; Punjabi:</strong> Built for Indian Reels creators, educators, podcasters, and multilingual short-form video editors (up to 60 seconds per clip for stable browser memory).</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-emerald-500 shrink-0 mt-1" />
+                  <span><strong>Editable Timing &amp; Safe-Zone Styling:</strong> Adjust words, line breaks, fonts, and Reels/TikTok safe zones, and if you already work with standalone subtitle files, convert them via our <Link href="/subtitle-converter" className="text-blue-600 dark:text-blue-400 hover:underline font-medium">Subtitle Converter</Link>.</span>
+                </li>
+              </ul>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                Note on first run: The only external network requests load the AI speech model weights and web fonts from public CDNs once; afterward they remain cached in your browser storage for future sessions.
               </p>
             </div>
           </div>
@@ -649,7 +630,20 @@ export default function VideoCaptionGeneratorPage() {
                   <span>{item.question}</span>
                 </h3>
                 <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed pl-6">
-                  {item.answer}
+                  {item.link ? (
+                    <>
+                      {item.link.prefix}
+                      <Link
+                        href={item.link.href}
+                        className="text-blue-600 dark:text-blue-400 hover:underline font-medium"
+                      >
+                        {item.link.label}
+                      </Link>
+                      {item.link.suffix}
+                    </>
+                  ) : (
+                    item.answer
+                  )}
                 </p>
               </div>
             ))}

@@ -10,6 +10,14 @@ export interface FontContentProfile {
     title: string;
     content: string;
   };
+  howToSection?: {
+    title: string;
+    content: string;
+  };
+  whyUseSection?: {
+    title: string;
+    content: string;
+  };
   relatedConverters: { slug: string; name: string }[];
   faqs?: { question: string; answer: string }[];
 }
@@ -56,12 +64,18 @@ export function generatePunjabiFontContent(profile: FontContentProfile) {
     });
   }
 
-  sections.push({
-    title: 'How to use this text converter',
-    content: isToUnicode
-      ? '<ol><li><strong>Copy the encoded text:</strong> In the original application, select the text that uses the ' + profile.fontName + ' font and copy it.</li><li><strong>Paste it here:</strong> Paste the copied characters into the input box. This page converts text, not the original document file.</li><li><strong>Review the Unicode result:</strong> Compare names, numbers, punctuation and less-common characters with the source before reusing the result.</li><li><strong>Copy or save:</strong> Copy the converted Gurmukhi Unicode text or use the available text export controls.</li></ol>'
-      : '<ol><li><strong>Enter Unicode text:</strong> Paste standard Gurmukhi Unicode text into the input box.</li><li><strong>Review the converted characters:</strong> The output is encoded for the ' + profile.fontName + ' legacy font mapping.</li><li><strong>Copy the output:</strong> Copy it into the application where you need to use it.</li><li><strong>Apply the target font:</strong> Select the ' + profile.fontName + ' font in that application so its legacy character codes display as Gurmukhi.</li></ol>'
-  });
+  sections.push(
+    profile.howToSection ?? {
+      title: 'How to use this text converter',
+      content: isToUnicode
+        ? '<ol><li><strong>Copy the encoded text:</strong> In the original application, select the text that uses the ' + profile.fontName + ' font and copy it.</li><li><strong>Paste it here:</strong> Paste the copied characters into the input box. This page converts text, not the original document file.</li><li><strong>Review the Unicode result:</strong> Compare names, numbers, punctuation and less-common characters with the source before reusing the result.</li><li><strong>Copy or save:</strong> Copy the converted Gurmukhi Unicode text or use the available text export controls.</li></ol>'
+        : '<ol><li><strong>Enter Unicode text:</strong> Paste standard Gurmukhi Unicode text into the input box.</li><li><strong>Review the converted characters:</strong> The output is encoded for the ' + profile.fontName + ' legacy font mapping.</li><li><strong>Copy the output:</strong> Copy it into the application where you need to use it.</li><li><strong>Apply the target font:</strong> Select the ' + profile.fontName + ' font in that application so its legacy character codes display as Gurmukhi.</li></ol>'
+    }
+  );
+
+  if (profile.whyUseSection) {
+    sections.push(profile.whyUseSection);
+  }
 
   sections.push({
     title: 'Input, output and file limitations',
@@ -224,6 +238,14 @@ const punjabiProfiles: FontContentProfile[] = [
       title: "Using Asees output with Raavi (Unicode) on Windows",
       content: "<p>On Windows, <strong>Raavi (Unicode)</strong> and Nirmala UI are standard OpenType Gurmukhi Unicode fonts. Because Windows Raavi uses standard Gurmukhi Unicode rather than legacy ASCII encoding, converting Asees text into Unicode produces Raavi-compatible text directly—paste the result into Word or any editor and select Raavi if you need that font face.</p>"
     },
+    howToSection: {
+      title: "How to Convert Asees Font to Unicode Online",
+      content: "<ol><li><strong>Paste Your Asees Text:</strong> Copy your Punjabi text typed in the legacy Asees font (from MS Word, PageMaker, or InDesign) and paste it into the input box above.</li><li><strong>Automatic Browser Conversion:</strong> As you type or paste, the converter processes characters locally in your browser—handling Gurmukhi matras like Sihari (ਿ), Bihari (ੀ), Tippi (ੰ), and Addak (ੱ)—and displays Raavi-compatible Unicode Punjabi in the output box.</li><li><strong>Copy or Export:</strong> Review the output, then click <strong>Copy</strong> to paste directly into WhatsApp, Google Docs, WordPress, or government portals, or save the converted plain text using <strong>Download .txt</strong> or <strong>Download .docx</strong>.</li></ol>"
+    },
+    whyUseSection: {
+      title: "Why Use This Asees to Unicode Converter?",
+      content: "<ul><li><strong>Browser-Based Processing:</strong> Conversion runs directly inside your browser so your text stays on your device—practical for office, legal, and press drafts.</li><li><strong>Accurate Gurmukhi Matra Mapping:</strong> Handles vowel-reordering issues (such as Sihari placement) that break standard copy-pasted Asees text.</li><li><strong>Works on Mobile &amp; Mac:</strong> Convert legacy Asees text on Android, iOS, or macOS without installing <code>.ttf</code> font files.</li></ul>"
+    },
     relatedConverters: [
       { slug: "unicode-to-asees", name: "Unicode to Asees" },
       { slug: "satluj-to-unicode", name: "Satluj to Unicode" },
@@ -231,20 +253,20 @@ const punjabiProfiles: FontContentProfile[] = [
     ],
     faqs: [
       {
-        question: "Can this converter confirm whether my Asees practice text meets PSSSB typing-test requirements?",
-        answer: "No. The tool converts pasted Asees-encoded text into Unicode; it does not reproduce or certify an official typing-test environment. Check the current PSSSB notification for the required input method, font and layout. Use the converter only to inspect or convert practice text."
+        question: "What is the difference between Asees and Raavi (Unicode) Punjabi fonts?",
+        answer: "Asees is a legacy ASCII-based Gurmukhi font widely used in Punjab newspapers, DTP studios, and older office documents, which displays as garbled English letters on phones and websites. Unicode (used by Raavi, Noto Sans Gurmukhi, and AnmolUni) is the universal standard supported across modern devices and browsers."
       },
       {
         question: "Does converting Asees to Unicode work with Windows Raavi (Unicode) font?",
-        answer: "Yes. Microsoft Windows Raavi is a standard OpenType Gurmukhi Unicode font, not a legacy ASCII mapping. Converting Asees-encoded text to Unicode produces Raavi-compatible Punjabi text directly, so it renders properly in Raavi, Nirmala UI, or any modern Gurmukhi Unicode font."
+        answer: "Yes. Microsoft Windows Raavi is a standard OpenType Gurmukhi Unicode font, not a legacy ASCII mapping. Converting Asees-encoded text to Unicode produces Raavi-compatible Punjabi text directly—paste the converted result into MS Word and select Raavi for general writing or practice. For official PSSSB typing tests, check your latest notification for the prescribed input method and keyboard layout, as this tool converts practice text rather than grading typing speed."
       },
       {
-        question: "How is Unicode different from Asees?",
-        answer: "Asees is a legacy font that stores Punjabi text using English ASCII character codes, requiring the Asees font file on every machine. Unicode is an international standard where each Gurmukhi character has its own universal code, making text readable across all devices without installing fonts."
+        question: "Why do some old Asees files show broken Sihari (ਿ) or half-characters?",
+        answer: "Legacy fonts store the Sihari vowel visually before the consonant, whereas Unicode stores it logically after the consonant. This converter reorders Gurmukhi matras (including Sihari, Bihari, Tippi, and Addak) and conjuncts during conversion."
       },
       {
-        question: "Does Asees to Unicode preserve layout or export a formatted Word file?",
-        answer: "No. It converts pasted characters only and does not carry across Word styles, tables or formatting. Download .docx exports unformatted plain text paragraphs, and the toolbar DOC button saves plain text with a .doc filename."
+        question: "Can I convert Asees text on my mobile phone without installing any font?",
+        answer: "Yes. Because the conversion runs inside your browser without needing legacy .ttf font files, you can paste Asees text on Android, iOS, or macOS to view, copy, or export readable Punjabi Unicode."
       }
     ]
   },

@@ -3,24 +3,20 @@ export const examToolsContent: Record<string, { sections: { title: string, conte
     disableAutoEnrich: true,
     sections: [
       {
-        title: "Prepare a photo or signature image",
-        content: "<p>Choose a reference preset, crop the image, and let the browser try JPEG quality settings for the selected file-size range. The preset controls the crop aspect ratio, minimum source width, and target size range; it does not create fixed centimetre dimensions, fixed pixel dimensions, or a DPI setting.</p>"
+        title: "How to Resize Your Passport Photo for Government Exam Forms",
+        content: "<ol><li><strong>Upload Your Photograph:</strong> Select a recent front-facing passport photo (JPG, PNG, or WebP) from your phone or computer.</li><li><strong>Pick a Reference Exam Preset:</strong> Choose <strong>PSSSB</strong>, <strong>Punjab Police</strong>, <strong>SSC</strong>, <strong>UPSC</strong>, <strong>UP Police</strong>, or <strong>IBPS</strong> (plus Railway RRB, NTA, or GATE) to apply the preset crop aspect ratio, minimum source width, and target KB range (such as 20 KB – 50 KB).</li><li><strong>Adjust Crop &amp; Compress:</strong> Center your head and shoulders inside the crop frame and let browser compression target the selected KB range.</li><li><strong>Download &amp; Verify for Portal Upload:</strong> Save the compressed JPEG, inspect its displayed KB size, and confirm any exact pixel, centimetre, or DPI requirements in your current official notification.</li></ol>"
+      },
+      {
+        title: "Why Applicants Use This Photo Resizer",
+        content: "<ul><li><strong>Clearer Resizing from Phone Photos:</strong> Cropping and browser-side canvas compression reduce multi-megabyte mobile shots toward smaller KB targets while keeping facial features readable.</li><li><strong>Indian Exam Presets as Starting Points:</strong> Covers central (SSC, UPSC, IBPS, RRB, NTA, GATE) and state (PSSSB, Punjab Police, UP Police) presets as reference ratios and KB ranges.</li><li><strong>Browser-Based &amp; Free:</strong> Runs directly inside your browser using FileReader and canvas without sending your photo to a conversion API, with no sign-up or watermarks.</li></ul>"
       },
       {
         title: "Use the latest exam instructions",
-        content: "<p>Exam bodies can change image requirements between notifications and recruitment cycles. The values shown in this tool are reference presets, not live or officially verified portal specifications. Check the current official notification for the exact format, pixel dimensions, file-size range, background, and date requirements before uploading.</p>"
-      },
-      {
-        title: "Step-by-step guide",
-        content: "<ol><li><strong>Choose a reference preset:</strong> Select an exam preset matching the approximate aspect ratio and file-size range from your notice.</li><li><strong>Upload and crop:</strong> Select your photograph and position the crop box cleanly around your head and shoulders.</li><li><strong>Download and inspect:</strong> Save the compressed JPEG, check its displayed KB size, and verify every portal requirement before submitting.</li></ol>"
-      },
-      {
-        title: "Check the exported file",
-        content: "<p>The compressor tries several JPEG quality levels and may add JPEG comment metadata when the generated image is below the preset minimum. It cannot guarantee that every input image will fit the selected range. Review the actual downloaded file size and image quality; do not submit an output that falls outside the portal's stated requirements.</p>"
+        content: "<p>A preset controls the crop aspect ratio, minimum source width, and target KB range; it does not enforce fixed centimetre dimensions or DPI metadata, and exam bodies can update rules between notifications. Check your current advertisement and inspect the final downloaded JPEG size and quality before submitting.</p>"
       },
       {
         title: "Frequently Asked Questions",
-        content: "<p><strong>Q: Are my selected images sent to a conversion API?</strong><br>A: The photo and signature resizers use browser FileReader and canvas operations for image processing; they do not send the selected image to a file-conversion API. The website may still load its normal page resources and analytics.</p><p><strong>Q: Does a preset guarantee acceptance?</strong><br>A: No. It is a convenience starting point. Only the current examination instructions determine what the portal accepts.</p><p><strong>Q: What if the output is outside the target size?</strong><br>A: Try another crop or source image, then check the resulting file size again. If it still does not meet the official requirement, use another image editor or compression workflow.</p>"
+        content: "<p><strong>Q: What photo size is required for SSC, UPSC, and PSSSB online forms?</strong><br>A: Many Indian exam portals request a JPG/JPEG passport photo—for example 20 KB to 50 KB around 3.5 cm × 4.5 cm for SSC and PSSSB, or a 1:1 square image (20 KB to 300 KB) for UPSC. Because rules change between notifications, always verify the exact pixel dimensions, KB limits, and date requirements in your official advertisement.</p><p><strong>Q: How do I reduce a 3 MB mobile photo to 20 KB–50 KB without making it blurry?</strong><br>A: Cropping neatly around your face and scaling down before applying controlled JPEG quality steps keeps details sharper than heavy compression on a full-resolution camera image. Inspect the downloaded file size and visual clarity before uploading, as a reference preset does not guarantee acceptance on its own.</p><p><strong>Q: What background color is best for Sarkari exam photos?</strong><br>A: Use a plain white or light-colored background with even lighting, no shadows behind your head, and both ears clearly visible. This tool runs directly inside your browser so your photos stay on your device rather than being sent to a conversion API.</p><p><strong>Q: What if my exam requires my name and date printed on the photo?</strong><br>A: If your notification mandates a name and photograph date strip at the bottom of the picture, prepare it with our <a href=\"/photo-name-date-stamper\" class=\"text-blue-600 dark:text-blue-400 hover:underline font-medium\">Photo Name &amp; Date Stamper</a> tool before resizing or compressing here.</p>"
       }
     ]
   },
@@ -53,24 +49,20 @@ export const examToolsContent: Record<string, { sections: { title: string, conte
     disableAutoEnrich: true,
     sections: [
       {
-        title: "Clean and crop a signature image",
-        content: "<p>Upload a JPEG, PNG, or WebP signature photo, adjust the crop, choose black-and-white or blue-ink treatment, and tune the paper-whitening threshold. The result is exported as a JPEG using the selected preset's crop ratio and target file-size range.</p>"
+        title: "How to Resize & Whiten Your Signature for Sarkari Exams",
+        content: "<ol><li><strong>Upload Your Signature Photo:</strong> Take a clear photo of your signature on plain white paper using black or blue ink, then upload the JPG, PNG, or WebP file.</li><li><strong>Select Your Exam Preset:</strong> Pick a reference preset—such as <strong>PSSSB</strong>, <strong>Punjab Police</strong>, <strong>SSC (CGL/CHSL/GD)</strong>, <strong>UPSC</strong>, <strong>UP Police</strong>, or <strong>IBPS</strong>—to set the crop aspect ratio and target KB range (for example, 10 KB – 20 KB or 20 KB – 50 KB).</li><li><strong>Tune Paper Whitening &amp; Ink Style:</strong> Choose black-and-white or blue-ink treatment and adjust the paper-whitening slider to clear grey camera shadows while checking that thin pen strokes stay sharp.</li><li><strong>Download &amp; Verify File Size:</strong> Preview the result and displayed file size in KB, download the JPEG file, and confirm it matches your current portal notification rules.</li></ol>"
       },
       {
-        title: "Step-by-step guide",
-        content: "<ol><li><strong>Select a signature photo:</strong> Upload a clearly lit JPEG, PNG, or WebP scan or phone photo of your handwritten signature on plain white paper.</li><li><strong>Crop and tune ink cleanup:</strong> Tighten the crop around your signature, choose black-and-white or blue-ink styling, and raise or lower the paper-whitening slider to clear background paper shadows.</li><li><strong>Check the exported KB size:</strong> Download the processed JPEG and inspect both stroke clarity and file size against your current portal requirements.</li></ol>"
+        title: "Key Features for Exam Aspirants",
+        content: "<ul><li><strong>Reference KB &amp; Aspect Presets:</strong> Scales and compresses cropped signatures toward common portal limits (such as 10–20 KB or 20–50 KB) without unnecessary blurring.</li><li><strong>Built-In Background Whitener:</strong> Helps turn dim phone-camera photos into cleaner signatures on white backgrounds.</li><li><strong>Browser-Based Processing:</strong> Signature cropping and whitening run directly inside your browser via FileReader and canvas without sending your signature to a conversion API.</li></ul>"
       },
       {
         title: "Presets are reference values, not official requirements",
-        content: "<p>The available settings cover several common recruitment categories, but they are not live official specifications. Different examinations and recruitment cycles may ask for different dimensions, formats, ink colours, and file-size limits. Always use the current notification as the source of truth.</p>"
-      },
-      {
-        title: "Verify the result before submitting",
-        content: "<p>The compressor attempts to place the JPEG within the selected size range. Very simple images may need metadata padding to reach the lower threshold, while a complex image may remain above the upper threshold after compression. Check the actual file size, crop, and legibility before submission.</p>"
+        content: "<p>The presets summarize common recruitment requirements as a starting point, not live portal rules. Check your latest advertisement for exact pixel dimensions, file format, ink color, and KB thresholds, and inspect the downloaded JPEG size and legibility before uploading.</p>"
       },
       {
         title: "Frequently Asked Questions",
-        content: "<p><strong>Q: Is the selected signature sent to a conversion API?</strong><br>A: The signature editor uses browser FileReader and canvas operations and does not send the selected image to a file-conversion API. The website may still load its normal page resources and analytics.</p><p><strong>Q: Does the tool guarantee a portal-ready signature?</strong><br>A: No. It creates an edited JPEG and shows its file size. You must compare the result with the current portal instructions.</p><p><strong>Q: Will paper whitening always remove every shadow?</strong><br>A: Results depend on the lighting, paper colour, ink, and chosen threshold. Inspect the preview and adjust the settings as needed.</p>"
+        content: "<p><strong>Q: What is the required signature size for PSSSB and Punjab Police forms?</strong><br>A: Most PSSSB and Punjab Police recruitment portals specify a scanned signature in JPG/JPEG format between 10 KB and 20 KB (or up to 50 KB depending on the post) on a clean white background. Always verify the exact pixel dimensions and size limits in your latest advertisement before uploading.</p><p><strong>Q: What is the signature size rule for SSC and IBPS exams?</strong><br>A: SSC portals commonly list a signature between 10 KB and 20 KB around 140 × 60 pixels (roughly 4.0 cm × 2.0 cm), while IBPS banking forms typically specify 140 × 60 pixels under 20 KB in black ink on white paper. Because notifications can update rules, check your exported JPEG against the current notice.</p><p><strong>Q: Why does the exam portal reject my signature even when the file size is under 20 KB?</strong><br>A: Portals often reject signatures if the aspect ratio or pixel dimensions do not match, if the file is saved as .webp or .png instead of .jpg, or if the paper background is too dark or shadowed. Adjust the crop and paper-whitening slider, export as JPEG, and verify the dimensions against portal rules.</p><p><strong>Q: Should I sign with black ink or blue ink?</strong><br>A: Most Indian government exams (including IBPS, UPSC, and SSC) prefer black ballpoint or gel ink on plain unruled white paper for clear contrast, though you can check whether your advertisement allows blue ink.</p>"
       }
     ]
   },
