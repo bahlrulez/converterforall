@@ -120,6 +120,14 @@ const punjabiProfiles: FontContentProfile[] = [
       "If copied text appears as Latin characters, it may have been typed with a legacy font. Conversion can decode characters covered by the Joy mapping; compare the result with the original.",
       "No specific font installation is required to read the generated Unicode text on iOS, Android, or Windows."
     ],
+    howToSection: {
+      title: "How to Convert Joy Font to Unicode Online",
+      content: "<ol><li><strong>Paste Your Joy Punjabi Text:</strong> Copy Gurmukhi text typed in the legacy Joy font and paste it into the input box above. <em>(Paste-text input only; the converter processes copied characters rather than uploading complete document files.)</em></li><li><strong>Automatic Unicode Translation:</strong> The tool maps Joy ASCII character codes into standard Unicode Punjabi inside your browser—handling Sihari (ਿ), Bihari (ੀ), Tippi (ੰ), Addak (ੱ), and pairi letters.</li><li><strong>Copy or Export:</strong> Click <strong>Copy</strong> for the Raavi-compatible Unicode Punjabi text, or export plain text using <strong>Download .txt</strong> or <strong>Download .docx</strong>.</li></ol>"
+    },
+    whyUseSection: {
+      title: "Why Use This Joy to Unicode Converter?",
+      content: "<ul><li><strong>Preserves Older Punjabi Archives:</strong> Turns legacy Joy passages into standard Unicode searchable across web, mobile, and cloud apps.</li><li><strong>Handles Complex Gurmukhi Matras:</strong> Adjusts pre-consonant Sihari (<code>ਿ</code>) vowels and selected subjoined conjuncts cleanly.</li><li><strong>Zero Font Installation Required:</strong> Convert Joy text on Android, iPhone, Mac, or Windows directly inside your browser.</li></ul>"
+    },
     relatedConverters: [
       { slug: "satluj-to-unicode", name: "Satluj to Unicode" },
       { slug: "asees-to-unicode", name: "Asees to Unicode" },
@@ -127,16 +135,20 @@ const punjabiProfiles: FontContentProfile[] = [
     ],
     faqs: [
       {
-        question: "Why does Joy font text appear broken in modern applications?",
-        answer: "Joy uses a legacy non-Unicode character mapping. Converting text covered by the current mapping produces Unicode Gurmukhi that can be used in applications supporting Gurmukhi Unicode; compare the result with the original for accuracy."
+        question: "What is Joy font in Punjabi typing?",
+        answer: "Joy is a legacy non-Unicode Gurmukhi font historically used in Punjabi newspapers, magazines, and DTP studios before Unicode became the universal standard."
       },
       {
-        question: "Do I need to install Joy font to read the converted text?",
-        answer: "No. The converted output is standard Unicode Gurmukhi, which is natively supported on all modern computers, phones, and browsers."
+        question: "Will converted Joy text display properly in Raavi and on WhatsApp?",
+        answer: "Yes. Once converted to Unicode, the text works across WhatsApp, websites, Google Docs, and MS Word using Raavi, Nirmala UI, or any standard Gurmukhi Unicode font."
       },
       {
-        question: "Does Joy to Unicode keep Word formatting or export a formatted DOC file?",
-        answer: "No. This page converts pasted text only, so bold styling, tables, images and layout are not preserved. Download .docx exports unformatted plain text paragraphs, and the toolbar DOC button saves plain text with a .doc extension."
+        question: "Can I convert Unicode Punjabi back to Joy font?",
+        answer: "Yes. Use our companion <a href=\"/unicode-to-joy\" class=\"text-blue-600 dark:text-blue-400 hover:underline font-medium\">Unicode to Joy Converter</a> when you need legacy Joy encoding for older print files."
+      },
+      {
+        question: "What if I am not sure whether my garbled Punjabi text is Joy, Asees, or AnmolLipi?",
+        answer: "Paste a short sample into our <a href=\"/font-detector\" class=\"text-blue-600 dark:text-blue-400 hover:underline font-medium\">Font Detector</a> first to identify which legacy Gurmukhi font encoding (Joy, Asees, Satluj, or AnmolLipi) your text uses."
       }
     ]
   },
@@ -158,6 +170,14 @@ const punjabiProfiles: FontContentProfile[] = [
       "After conversion, select 'Satluj' in the destination application's font menu. Without the matching font, the legacy character codes may appear as Latin or extended characters.",
       "Satluj-encoded text is not as portable as Unicode. Use it only where the destination application and recipient workflow support the Satluj font; use Unicode for websites, messaging and cross-device sharing."
     ],
+    howToSection: {
+      title: "How to Convert Unicode Punjabi Text to Satluj Font",
+      content: "<ol><li><strong>Paste Your Unicode Gurmukhi Text:</strong> Copy readable Punjabi text from Raavi documents, Google Docs, or websites and paste it into the input box above.</li><li><strong>Automatic Satluj Encoding:</strong> The converter translates standard Unicode Punjabi characters into legacy Satluj ASCII codes inside your browser with proper matra positioning.</li><li><strong>Copy &amp; Apply Satluj Font:</strong> Click <strong>Copy</strong> (or export plain text via <strong>Download .txt</strong> / <strong>Download .docx</strong>), paste into MS Word, PageMaker, or CorelDRAW, and set the font to <strong>Satluj</strong> to view the formatted Gurmukhi output.</li></ol>"
+    },
+    whyUseSection: {
+      title: "Key Features for Publishers & DTP Operators",
+      content: "<ul><li><strong>Legacy Layout Compatibility:</strong> Converts modern Unicode copy into Satluj encoding required by older print templates and publishing files.</li><li><strong>Fast Browser Conversion:</strong> Process paragraphs directly in your web browser without external desktop software installs.</li><li><strong>Paired Two-Way Conversion:</strong> Switch smoothly between Satluj and Unicode alongside our <a href=\"/satluj-to-unicode\" class=\"text-blue-600 dark:text-blue-400 hover:underline font-medium\">Satluj to Unicode Converter</a>.</li></ul>"
+    },
     relatedConverters: [
       { slug: "satluj-to-unicode", name: "Satluj to Unicode" },
       { slug: "asees-to-unicode", name: "Asees to Unicode" },
@@ -165,16 +185,24 @@ const punjabiProfiles: FontContentProfile[] = [
     ],
     faqs: [
       {
+        question: "Why does converted Satluj text appear as English characters before I change the font?",
+        answer: "Legacy Satluj encoding stores Gurmukhi glyphs in standard ASCII character positions. After pasting the text into your desktop editor, select Satluj from the font dropdown to render proper Punjabi script."
+      },
+      {
+        question: "Do I need the Satluj .ttf font installed to print or edit the converted output?",
+        answer: "You do not need Satluj installed to run the conversion here, but the target computer where you open MS Word, PageMaker, or CorelDRAW must have the Satluj font installed to display it visually."
+      },
+      {
+        question: "Can I convert Raavi or Noto Sans Gurmukhi text to Satluj?",
+        answer: "Yes. Both Raavi and Noto Sans Gurmukhi use standard Unicode encoding and convert cleanly to Satluj."
+      },
+      {
+        question: "How do I convert Satluj text back into universal Unicode?",
+        answer: "Open our <a href=\"/satluj-to-unicode\" class=\"text-blue-600 dark:text-blue-400 hover:underline font-medium\">Satluj to Unicode Converter</a> to turn legacy Satluj text back into readable Unicode Punjabi."
+      },
+      {
         question: "When is Unicode to Satluj useful?",
-        answer: "Use it when a specific legacy publishing or print workflow requires text encoded for the Satluj font. The converter outputs mapped character codes; select Satluj in the target application to display them as Gurmukhi. For websites, messaging and cross-device sharing, keep the standard Unicode text."
-      },
-      {
-        question: "Why does the output look garbled until I select the Satluj font?",
-        answer: "The output uses character codes intended for the Satluj font. Select Satluj in the destination application; without the matching font, the text may look like Latin or extended characters."
-      },
-      {
-        question: "Is Satluj text suitable for websites or messaging apps?",
-        answer: "Legacy-font text is not a substitute for Unicode on websites or messaging apps. Use Unicode for modern digital sharing; use Satluj output only where the receiving workflow supports that font."
+        answer: "Use it when a specific legacy publishing or print workflow requires text encoded for the Satluj font. For websites, messaging and cross-device sharing, keep the standard Unicode text."
       }
     ]
   },
@@ -196,6 +224,14 @@ const punjabiProfiles: FontContentProfile[] = [
       "The output is standard Gurmukhi Unicode and is displayed using a Gurmukhi-capable Unicode font available to the app (for example, Raavi or Nirmala UI on Windows when installed).",
       "Formatting like bold or italics from PageMaker will be lost during plain-text conversion; only the character data is preserved."
     ],
+    howToSection: {
+      title: "How to Convert Satluj Font to Unicode Online",
+      content: "<ol><li><strong>Paste Your Satluj Punjabi Text:</strong> Copy Gurmukhi text typed in the legacy Satluj font and paste it into the input box above. <em>(Paste-text input only; it converts copied characters rather than opening original files.)</em></li><li><strong>Automatic Unicode Conversion:</strong> The tool maps Satluj ASCII character codes into standard Unicode Punjabi inside your browser—handling Sihari (ਿ), Bihari (ੀ), Tippi (ੰ), Addak (ੱ), and conjunct characters.</li><li><strong>Copy or Export:</strong> Click <strong>Copy</strong> for the Raavi-compatible Unicode text to paste into websites, WhatsApp, or MS Word, or save plain text using <strong>Download .txt</strong> or <strong>Download .docx</strong>.</li></ol>"
+    },
+    whyUseSection: {
+      title: "Why Use This Satluj to Unicode Converter?",
+      content: "<ul><li><strong>Fixes Broken Legacy Gurmukhi Files:</strong> Turns unreadable Satluj passages into universal Unicode text that opens cleanly on modern devices.</li><li><strong>Accurate Vowel &amp; Conjunct Handling:</strong> Automatically reorders pre-consonant matras and subjoined Gurmukhi characters.</li><li><strong>Works Without Installing Satluj Font:</strong> Read and convert Satluj text on mobile phones, Mac, and Windows directly inside your browser.</li></ul>"
+    },
     relatedConverters: [
       { slug: "unicode-to-satluj", name: "Unicode to Satluj" },
       { slug: "joy-to-unicode", name: "Joy to Unicode" },
@@ -203,16 +239,28 @@ const punjabiProfiles: FontContentProfile[] = [
     ],
     faqs: [
       {
-        question: "What kind of Satluj text can this converter handle?",
-        answer: "It handles pasted text only when the copied characters use the Satluj character mapping supported by this tool. This can include text copied from some older PageMaker layouts or PDFs, but it does not open the original files or recover text from page images."
+        question: "What is Satluj font and why does it look like English letters on modern devices?",
+        answer: "Satluj is a legacy non-Unicode Gurmukhi font widely used in older Punjabi publishing and typing workflows. Because it maps Punjabi letters onto standard English keyboard codes, devices without the Satluj .ttf font display garbled Latin characters."
       },
       {
-        question: "Will converting Satluj text to Unicode change its spelling?",
-        answer: "The converter applies the character mappings available for Satluj. It does not proofread Punjabi spelling or guarantee that every font variant and special character is covered, so compare the output with the source."
+        question: "Is the converted output compatible with Raavi font?",
+        answer: "Yes. The converted output is standard Gurmukhi Unicode, which renders properly in Raavi on Windows, Noto Sans Gurmukhi on Android, and across modern browsers."
+      },
+      {
+        question: "Can I convert Unicode Punjabi text back into Satluj font?",
+        answer: "Yes. Use our companion <a href=\"/unicode-to-satluj\" class=\"text-blue-600 dark:text-blue-400 hover:underline font-medium\">Unicode to Satluj Converter</a> whenever you need legacy Satluj encoding for older DTP layouts."
+      },
+      {
+        question: "How is Satluj different from Asees and AnmolLipi fonts?",
+        answer: "All three are legacy ASCII-based Gurmukhi fonts, but each uses a distinct character-to-key mapping table. Always match the converter to the exact font used in your original document."
+      },
+      {
+        question: "What kind of Satluj text can this converter handle?",
+        answer: "It handles pasted text only when the copied characters use the Satluj character mapping supported by this tool (including copied PageMaker or PDF text), and it does not open the original files or recover text from page images."
       },
       {
         question: "Does the converted text need the Satluj font?",
-        answer: "No. Standard Gurmukhi Unicode output does not require the legacy Satluj font. The device or app still needs a Gurmukhi-capable Unicode font to display the characters; if glyphs appear missing or incorrect, check font availability and rendering support."
+        answer: "No. Standard Gurmukhi Unicode output does not require the legacy Satluj font, though the viewing device still needs a Gurmukhi-capable Unicode font such as Raavi or Nirmala UI."
       }
     ]
   },
@@ -289,6 +337,14 @@ const punjabiProfiles: FontContentProfile[] = [
       "Important: After pasting the converted text into Microsoft Word, PageMaker, or CorelDraw, you must highlight the text and choose 'Asees' from your font dropdown. If you do not have the Asees font selected, it will look like random English characters.",
       "Do not use Asees text for sending emails, web pages, or WhatsApp messages, as recipients without the Asees font installed will not be able to read it. Use Unicode for digital communication."
     ],
+    howToSection: {
+      title: "How to Convert Unicode (Raavi) Punjabi Text to Asees Font",
+      content: "<ol><li><strong>Paste Your Unicode Punjabi Text:</strong> Copy readable Gurmukhi text from WhatsApp, Google Docs, websites, or Raavi font documents and paste it into the input box above.</li><li><strong>Automatic Legacy Asees Mapping:</strong> The converter translates standard Unicode Gurmukhi characters into legacy Asees ASCII encoding inside your browser—repositioning Sihari (<code>ਿ</code>) and pairi conjuncts for traditional DTP rendering.</li><li><strong>Copy &amp; Apply Asees Font:</strong> Click <strong>Copy</strong> (or export plain text via <strong>Download .txt</strong> / <strong>Download .docx</strong>), paste into MS Word, PageMaker, or CorelDRAW, and select <strong>Asees</strong> from your font menu.</li></ol>"
+    },
+    whyUseSection: {
+      title: "Why Use This Unicode to Asees Converter?",
+      content: "<ul><li><strong>Ready for Punjab Print &amp; DTP Workflows:</strong> Prepares modern Unicode Punjabi text for older newspaper, printing press, and office templates that require Asees font.</li><li><strong>No Desktop Software Needed:</strong> Runs directly inside your browser without third-party converter utilities.</li><li><strong>Two-Way Punjabi Workflow:</strong> Works alongside our <a href=\"/asees-to-unicode\" class=\"text-blue-600 dark:text-blue-400 hover:underline font-medium\">Asees to Unicode Converter</a> for clean round-trip editing.</li></ul>"
+    },
     relatedConverters: [
       { slug: "asees-to-unicode", name: "Asees to Unicode" },
       { slug: "unicode-to-satluj", name: "Unicode to Satluj" },
@@ -296,16 +352,20 @@ const punjabiProfiles: FontContentProfile[] = [
     ],
     faqs: [
       {
-        question: "Why does my converted text look like English letters after converting to Asees?",
-        answer: "Asees is a legacy non-Unicode font. After converting, copy the output, paste it into your word processor or design application, and select the 'Asees' font from your font menu."
+        question: "Why does the converted Asees output look like English letters on this webpage?",
+        answer: "Asees is a legacy ASCII-mapped font that stores Punjabi glyphs inside standard English character slots. Once you paste the output into MS Word, CorelDRAW, or PageMaker and change the font to \"Asees\", it displays proper Gurmukhi text."
       },
       {
-        question: "Should I use Asees or Unicode for typing Punjabi?",
-        answer: "For almost all modern purposes—including websites, government portals, emails, and mobile phones—standard Unicode is recommended. Asees should only be used if you are working with older printing presses or legacy software like PageMaker."
+        question: "Which software programs still require Asees font instead of Raavi Unicode?",
+        answer: "Legacy versions of Adobe PageMaker, CorelDRAW, older printing press layouts, and certain Punjab district or office templates still rely on Asees .ttf fonts."
       },
       {
-        question: "Does Unicode to Asees keep Word formatting or create a formatted DOCX file?",
-        answer: "No. The converter processes plain text and does not carry across Word layout, tables or styles. Download .docx exports plain text paragraphs without legacy formatting, and the toolbar DOC button saves plain text with a .doc filename; paste into Word or PageMaker and apply the Asees font there."
+        question: "Does this converter support Punjabi text copied from WhatsApp or Google Input Tools?",
+        answer: "Yes. Standard Gurmukhi Unicode text (including Raavi, Noto Sans Gurmukhi, WhatsApp messages, and Punjabi websites) converts cleanly into Asees encoding."
+      },
+      {
+        question: "How do I convert Asees text back into readable Unicode Punjabi?",
+        answer: "Use our <a href=\"/asees-to-unicode\" class=\"text-blue-600 dark:text-blue-400 hover:underline font-medium\">Asees to Unicode Converter</a> to convert legacy Asees text back into universal Raavi-compatible Unicode."
       }
     ]
   },
@@ -457,6 +517,14 @@ const punjabiProfiles: FontContentProfile[] = [
       "Use the output only in an application where the Joy font is installed and available.",
       "The converter produces plain text; it does not preserve the source document's layout, tables, images or styles."
     ],
+    howToSection: {
+      title: "How to Convert Unicode Punjabi Text to Joy Font",
+      content: "<ol><li><strong>Paste Your Unicode Punjabi Text:</strong> Copy standard Gurmukhi Unicode text from websites, WhatsApp, or Raavi documents and paste it into the input box above.</li><li><strong>Automatic Legacy Joy Encoding:</strong> The converter maps Unicode Punjabi characters back into legacy Joy ASCII character codes inside your browser with proper matra placement.</li><li><strong>Copy &amp; Apply Joy Font:</strong> Click <strong>Copy</strong> (or export plain text via <strong>Download .txt</strong> / <strong>Download .docx</strong>), paste into MS Word, PageMaker, or CorelDRAW, and apply the <strong>Joy</strong> font to render Gurmukhi script.</li></ol>"
+    },
+    whyUseSection: {
+      title: "Key Features for Print & Editorial Teams",
+      content: "<ul><li><strong>Supports Legacy Newspaper &amp; DTP Templates:</strong> Converts modern Unicode drafts into Joy encoding for older publishing pipelines.</li><li><strong>Browser-Based Workflow:</strong> Fast, local character conversion without installing legacy desktop conversion utilities.</li><li><strong>Complete Two-Way Support:</strong> Pairs cleanly with our <a href=\"/joy-to-unicode\" class=\"text-blue-600 dark:text-blue-400 hover:underline font-medium\">Joy to Unicode Converter</a>.</li></ul>"
+    },
     relatedConverters: [
       { slug: "joy-to-unicode", name: "Joy to Unicode" },
       { slug: "unicode-to-asees", name: "Unicode to Asees" },
@@ -464,16 +532,20 @@ const punjabiProfiles: FontContentProfile[] = [
     ],
     faqs: [
       {
-        question: "Why does the output look like English or extended characters?",
-        answer: "That is expected for legacy-font encoding. Select the Joy font in the application where you pasted the output so its character codes render as Gurmukhi."
+        question: "Why does the converted Joy output look like English letters in my browser?",
+        answer: "Joy is an ASCII-mapped legacy font, so browsers display its underlying Latin character codes. Once you paste the output into MS Word, CorelDRAW, or PageMaker and apply the Joy font, it displays proper Punjabi text."
       },
       {
-        question: "Can I use Joy output on WhatsApp or a website?",
-        answer: "Use standard Unicode for websites, WhatsApp and modern messaging. Legacy Joy text generally requires the matching font to display as intended."
+        question: "Can I convert text typed in Raavi or Google Punjabi Input to Joy?",
+        answer: "Yes. Standard Gurmukhi Unicode input converts cleanly to Joy font encoding."
       },
       {
-        question: "Does this create a formatted Word document?",
-        answer: "No. The converter processes plain text and does not preserve original Word layout, styles or tables. Download .docx saves unformatted plain text paragraphs, and the toolbar DOC button exports plain text with a .doc extension."
+        question: "Does the target computer need Joy font installed to view the final document?",
+        answer: "Yes. While conversion runs in your browser without any font installed, the software where you format or print the final file needs the Joy .ttf font installed."
+      },
+      {
+        question: "How do I convert Joy font text back to Unicode?",
+        answer: "Use our <a href=\"/joy-to-unicode\" class=\"text-blue-600 dark:text-blue-400 hover:underline font-medium\">Joy to Unicode Converter</a> to convert Joy text back into readable Unicode Punjabi."
       }
     ]
   }
