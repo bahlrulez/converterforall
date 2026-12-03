@@ -328,6 +328,14 @@ const punjabiProfiles: FontContentProfile[] = [
       "Once converted, your text does not need the AnmolLipi font installed to be viewed. It will display in system fonts like Raavi or Nirmala UI.",
       "Original formatting like text color and table borders is not preserved during plain text conversion; copy the converted text back into Word to reapply styling."
     ],
+    howToSection: {
+      title: "How to Convert AnmolLipi Font to Unicode Online",
+      content: "<ol><li><strong>Paste Your AnmolLipi Punjabi Text:</strong> Copy Gurmukhi text typed in the legacy AnmolLipi font and paste it into the input box above. <em>(Paste-text input only; it converts copied characters rather than uploading complete document files.)</em></li><li><strong>Automatic Unicode Conversion:</strong> The converter translates AnmolLipi character codes into standard Unicode Punjabi inside your browser—handling Sihari (ਿ), Bihari (ੀ), Tippi (ੰ), Addak (ੱ), and subjoined conjuncts.</li><li><strong>Copy or Export:</strong> Click <strong>Copy</strong> to copy the Raavi-compatible Unicode Punjabi text, or save plain text using <strong>Download .txt</strong> or <strong>Download .docx</strong>.</li></ol>"
+    },
+    whyUseSection: {
+      title: "Why Use This AnmolLipi to Unicode Converter?",
+      content: "<ul><li><strong>Accurate Gurmukhi Vowel Reordering:</strong> Properly handles pre-consonant Sihari (<code>ਿ</code>) repositioning and selected subjoined conjunct characters (<code>੍ਰ</code>, <code>੍ਹ</code>, <code>੍ਵ</code>).</li><li><strong>Raavi &amp; Mobile Ready:</strong> Output displays cleanly in Raavi on Windows, Noto Sans Gurmukhi on Android, and across WhatsApp and websites.</li><li><strong>Zero Font Installation Needed:</strong> Convert old AnmolLipi text directly in your browser without installing <code>.ttf</code> fonts.</li></ul>"
+    },
     relatedConverters: [
       { slug: "asees-to-unicode", name: "Asees to Unicode" },
       { slug: "satluj-to-unicode", name: "Satluj to Unicode" },
@@ -335,16 +343,20 @@ const punjabiProfiles: FontContentProfile[] = [
     ],
     faqs: [
       {
-        question: "Why does my AnmolLipi text look like English gibberish in Word or WhatsApp?",
-        answer: "AnmolLipi is a legacy ASCII font that borrowed standard English keys for Gurmukhi letters. Without the AnmolLipi font installed, modern devices display the raw English letters. Converting to Unicode gives each Punjabi letter its own genuine Unicode character code."
+        question: "What is AnmolLipi font and why does it break on mobile phones?",
+        answer: "AnmolLipi is a popular legacy Gurmukhi font created by Dr. Kulbir Singh Thind for Punjabi typing and publishing. Because it uses custom ASCII character mapping rather than Unicode, phones and browsers without AnmolLipi installed show garbled English letters."
       },
       {
-        question: "Can I use this converted text on mobile phones?",
-        answer: "Yes. All modern Android and iOS devices have built-in support for Gurmukhi Unicode, so your text will display properly on phones, tablets, and computers."
+        question: "Is converted AnmolLipi Unicode compatible with Raavi font?",
+        answer: "Yes. Once converted to Unicode, the text works cleanly in Raavi, AnmolUni, Noto Sans Gurmukhi, and modern Punjabi websites and portals."
       },
       {
-        question: "Will converting AnmolLipi text preserve document layout and formatting?",
-        answer: "No. This tool converts pasted plain text only, so fonts, headings, tables, images and page layout are not carried over. Download .docx saves unformatted plain text paragraphs, and the toolbar DOC button saves plain text with a .doc extension; paste the Unicode output back into Word to apply formatting."
+        question: "What is the difference between AnmolLipi and Asees Punjabi fonts?",
+        answer: "Both are legacy non-Unicode Gurmukhi fonts, but they use different keyboard layouts and character mappings. If your source text is in Asees font instead, use our dedicated <a href=\"/asees-to-unicode\" class=\"text-blue-600 dark:text-blue-400 hover:underline font-medium\">Asees to Unicode Converter</a>."
+      },
+      {
+        question: "Can I convert AnmolLipi text on iPhone, Mac, or Android?",
+        answer: "Yes. The conversion runs directly inside your web browser without needing any .ttf font files installed on your device."
       }
     ]
   },
