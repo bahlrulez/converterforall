@@ -48,15 +48,15 @@ test.describe('Blog Content Privacy Claims & Release Integrity', () => {
     expect(post.content).toContain(exactRequiredCopy);
   });
 
-  test('4. sitemap-lastmod.ts records 2026-10-30 for modified pages and preserves trim-audio date', () => {
+  test('4. sitemap-lastmod.ts records release dates for modified pages', () => {
     expect(PAGE_LASTMOD_DATES['/clean-pdf-metadata']).toBe('2026-10-30');
-    expect(PAGE_LASTMOD_DATES['/video-compressor']).toBe('2026-10-30');
-    expect(PAGE_LASTMOD_DATES['/trim-audio']).toBe('2026-09-28');
+    expect(PAGE_LASTMOD_DATES['/video-compressor']).toBe('2026-12-03');
+    expect(PAGE_LASTMOD_DATES['/trim-audio']).toBe('2026-12-03');
     expect(PAGE_LASTMOD_DATES['/blog/why-stop-uploading-sensitive-pdfs-to-online-converters']).toBe('2026-10-30');
 
     expect(TOOL_CONTENT_CHANGED_DATES['clean-pdf-metadata']).toBe('2026-10-30');
-    expect(TOOL_CONTENT_CHANGED_DATES['video-compressor']).toBe('2026-10-30');
-    expect(TOOL_CONTENT_CHANGED_DATES['trim-audio']).toBeUndefined();
+    expect(TOOL_CONTENT_CHANGED_DATES['video-compressor']).toBe('2026-12-03');
+    expect(TOOL_CONTENT_CHANGED_DATES['trim-audio']).toBe('2026-12-03');
   });
 
   test('5. Sitemap generated output reflects updated lastModified dates for allowlisted URLs', () => {
@@ -65,12 +65,10 @@ test.describe('Blog Content Privacy Claims & Release Integrity', () => {
     const trimAudio = entries.find(e => e.url.endsWith('/trim-audio'));
 
     expect(videoComp?.lastModified).toBeDefined();
-    expect(new Date(videoComp!.lastModified!).toISOString()).toContain('2026-10-30');
+    expect(new Date(videoComp!.lastModified!).toISOString()).toContain('2026-12-03');
 
-    // trim-audio was reverted to unrecorded in TOOL_CONTENT_CHANGED_DATES, so it omits lastmod or reflects 2026-09-28
-    if (trimAudio?.lastModified) {
-      expect(new Date(trimAudio.lastModified).toISOString()).not.toContain('2026-10-30');
-    }
+    expect(trimAudio?.lastModified).toBeDefined();
+    expect(new Date(trimAudio!.lastModified!).toISOString()).toContain('2026-12-03');
 
     // Non-allowlisted blog & utility URLs remain excluded from sitemap
     expect(entries.find(e => e.url.endsWith('/clean-pdf-metadata'))).toBeUndefined();

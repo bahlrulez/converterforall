@@ -86,31 +86,24 @@ export const videoToolsContent: Record<string, { sections: { title: string, cont
     disableAutoEnrich: true,
     sections: [
       {
-        title: "Why Are My Video Files So Large?",
-        content: "<p>Whether you are recording on a smartphone, capturing gameplay on a PC, or saving a screen recording, modern videos are often saved with very high bitrates to capture maximum detail. This results in massive file sizes that are difficult to email, slow to upload to social media, and quickly fill up your hard drive or phone storage. A video compressor reduces the file size by smartly removing redundant visual data while keeping the video clear.</p>"
+        title: "How to Compress Video Files Online While Preserving Visual Clarity",
+        content: "<ol><li><strong>Select Your Video File:</strong> Drag and drop any <strong>MP4, MOV, MKV, WebM, AVI, or M4V</strong> video clip directly into the browser window above.</li><li><strong>Choose Compression Level or Target Preset:</strong> Pick <strong>Recommended (~55% smaller)</strong>, <strong>Discord &amp; WhatsApp (&lt; 25 MB)</strong>, <strong>Maximum Compression (~80% smaller)</strong>, or the <strong>Custom</strong> target-size percentage slider—plus optional output resolution scaling and audio bitrate adjustments.</li><li><strong>Compress &amp; Download MP4:</strong> Run FFmpeg WebAssembly compression directly inside your browser and save the smaller <strong>MP4</strong> (H.264 video + AAC audio) file without watermarks or sign-ups.</li></ol>"
+      },
+      {
+        title: "Why Use This Browser-Based Video Compressor?",
+        content: "<ul><li><strong>Browser-Based Local Processing:</strong> Compression runs inside your web browser using FFmpeg WebAssembly so your videos stay on your device without waiting in a cloud upload queue.</li><li><strong>No Watermarks or Sign-Ups:</strong> Export clean compressed MP4 clips ready for WhatsApp, Discord, email, YouTube, and client sharing.</li><li><strong>Balanced Bitrate &amp; Resolution Controls:</strong> Shrink large phone or screen-recording files toward your target size while letting you review output size and visual clarity first.</li></ul>"
       },
       {
         title: "Supported Video Formats and Output",
-        content: "<p>Our video compressor accepts <strong>MP4, MOV, MKV, WebM, and AVI</strong> video files. Regardless of the input format you drop into the compressor, the engine compresses and outputs a lightweight, universally compatible <strong>MP4 (H.264 video with AAC audio)</strong> file. We do not output legacy or container formats like MKV, AVI, WMV, or FLV—standard MP4 ensures your compressed clip plays smoothly on iPhone, Android, Windows, Mac, Discord, WhatsApp, and all web browsers without extra codecs.</p>"
-      },
-      {
-        title: "How Does Browser-Based Compression Work?",
-        content: "<p>Most video compression websites require you to upload gigabyte-sized recordings to remote servers. This tool instead runs FFmpeg WebAssembly directly inside your web browser using your device's processor, encoding H.264 video and AAC audio into a standard MP4 without uploading your video to a conversion server.</p>"
-      },
-      {
-        title: "How to Compress a Video File",
-        content: "<ol><li><strong>Select your video:</strong> Drag and drop your video file (supports MP4, MOV, MKV, WebM, AVI, and M4V) directly into the browser window.</li><li><strong>Choose compression settings:</strong> Pick a preset (Recommended (~55% smaller), Discord &amp; WhatsApp (&lt; 25 MB), Maximum Compression (~80% smaller), or the Custom target-size slider) plus optional resolution scaling and audio bitrate settings.</li><li><strong>Save your MP4:</strong> Download the newly compressed MP4 video directly to your device.</li></ol>"
-      },
-      {
-        title: "Will the Compressed Video Look Blurry?",
-        content: "<p>The Recommended preset balances file reduction with clarity for phone playback, chat apps, and email attachments. Choosing aggressive target reductions or lowering output resolution (such as 480p or 360p) trades fine visual detail for smaller file sizes, so check the estimated output size and preview your compressed MP4 before sharing.</p>"
+        content: "<p>Our video compressor accepts <strong>MP4, MOV, MKV, WebM, and AVI</strong> (plus M4V) video files. Regardless of the source format you drop into the compressor, every export outputs a lightweight, broadly compatible <strong>MP4 (H.264 video with AAC audio)</strong> file. We do not output legacy or container formats like MKV, AVI, WMV, or FLV—standard MP4 ensures your compressed clip plays on iPhone, Android, Windows, Mac, Discord, and WhatsApp. Aggressive target reductions or scaling down to 480p/360p trades fine visual detail for smaller size.</p>"
       },
       {
         title: "Frequently Asked Questions",
         content: `
-          <p><strong>Q: Does the video compressor have a preset for Discord and WhatsApp limits?</strong><br>A: Yes. Pick the <strong>Discord &amp; WhatsApp (&lt; 25 MB)</strong> combined preset or use the Custom target-size slider if you want a smaller target such as 16 MB or 10 MB before sharing.</p>
-          <p><strong>Q: What output format and codecs does the compressor produce?</strong><br>A: Even if your source file is MOV, MKV, WebM, or AVI, the tool transcodes and outputs a standard <strong>MP4</strong> file using H.264 video and AAC audio for broad phone and browser playback.</p>
-          <p><strong>Q: Are my videos uploaded to a cloud server for encoding?</strong><br>A: No. Video compression runs directly inside your web browser using FFmpeg WebAssembly, without sending your video to a remote conversion queue.</p>
+          <p><strong>Q: Are my videos uploaded to a server during compression?</strong><br>A: No. Video compression executes directly inside your browser using FFmpeg WebAssembly, keeping your personal or client videos on your device rather than uploading them to a cloud conversion queue. Normal website assets and analytics may still load.</p>
+          <p><strong>Q: How do I compress a large mobile video to send on WhatsApp or Gmail?</strong><br>A: Select your video above, pick the <strong>Discord &amp; WhatsApp (&lt; 25 MB)</strong> preset or use the Custom target-size slider for an even smaller size, and download the resulting MP4 file for sharing.</p>
+          <p><strong>Q: Why does compressing a long or 4K video take longer than a short 1080p clip?</strong><br>A: Because your browser encodes video frames locally using your device's CPU and memory, high-resolution 4K files or long recordings require more encoding time than short 720p or 1080p clips.</p>
+          <p><strong>Q: Can I also generate automatic captions for my compressed video?</strong><br>A: Yes. After compressing a short clip (up to 60 seconds), open our <a href="/video-caption-generator" class="text-blue-600 dark:text-blue-400 hover:underline font-medium">Video Caption Generator</a> to add local captions in English, Hindi, or Punjabi.</p>
         `
       }
     ]

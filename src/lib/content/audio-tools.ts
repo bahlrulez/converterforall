@@ -3,23 +3,24 @@ export const audioToolsContent: Record<string, { sections: { title: string, cont
     disableAutoEnrich: true,
     sections: [
       {
-        title: "Audio Trimmer & Cutter (MP3, WAV, OGG)",
-        content: `<p>Trim and cut audio clips directly inside your web browser using Web Audio waveform playback and browser-based MP3 encoding. You can upload <strong>MP3, WAV, OGG, M4A, or AAC</strong> recordings, drag visual start and end markers on the waveform, preview just the selected section, and export the trimmed clip as an MP3 file without installing desktop software or uploading your audio to a conversion server.</p>`
+        title: "How to Trim and Cut Audio Files Online",
+        content: "<ol><li><strong>Upload Your Audio File:</strong> Drag and drop or select an <strong>MP3, WAV, OGG, M4A, or AAC</strong> audio track from your phone or computer.</li><li><strong>Drag the Waveform Selection Handles:</strong> Drag the blue region handles across the interactive WaveSurfer waveform to isolate the exact clip, ringtone, or voice segment you want to keep.</li><li><strong>Preview &amp; Export MP3:</strong> Click <strong>Play Selection</strong> to listen only to your chosen section, then click <strong>Export Selected to MP3</strong> to encode and download your trimmed 192 kbps <code>.mp3</code> clip.</li></ol>"
       },
       {
-        title: "Browser-based decoding and processing",
-        content: "<p>Many online audio cutters send voice notes, music tracks, or meeting recordings to remote servers for processing. This tool reads and decodes your selected audio inside your browser via the Web Audio API, draws the interactive waveform with WaveSurfer, slices the chosen PCM sample range in memory, and encodes the exported MP3 directly on your device. Normal website assets and analytics may still load.</p>"
+        title: "Key Features for Creators, Podcasters & Editors",
+        content: "<ul><li><strong>Visual Waveform Handle Selection:</strong> Isolate voice segments, intros, or ringtone highlights visually on the rendered waveform and audition with <em>Play Selection</em> before exporting.</li><li><strong>Browser-Based Processing:</strong> Waveform decoding via Web Audio API and 192 kbps MP3 encoding via LAME run inside browser memory so your voice notes and music stay on your device without server conversion uploads.</li><li><strong>Simple Mobile &amp; Desktop Workflow:</strong> Cut audio clips directly in your browser without heavy desktop audio suites, watermarks, or account sign-ups.</li></ul>"
       },
       {
-        title: "How to Trim Audio Online",
-        content: "<ol><li><strong>Select your file:</strong> Drag and drop an MP3, WAV, OGG, M4A, or AAC file into the upload zone or pick one from your device.</li><li><strong>Adjust region markers:</strong> Drag the blue region handles across the rendered waveform to isolate the portion you want to keep.</li><li><strong>Preview selection:</strong> Click <em>Play Selection</em> to audition only the highlighted segment before encoding.</li><li><strong>Export MP3:</strong> Click <em>Export Selected to MP3</em> to decode the clip and download your trimmed <code>.mp3</code> file.</li></ol>"
+        title: "Output format details",
+        content: "<p>Selected segments are decoded to 44.1 kHz PCM audio inside browser memory and encoded into a standard <strong>192 kbps MP3</strong> download via LAME. Lossless WAV files or higher-bitrate inputs are re-encoded as 192 kbps MP3 rather than copied bit-for-bit without recompression.</p>"
       },
       {
         title: "Frequently Asked Questions",
         content: `
-          <p><strong>Q: Does trimming audio preserve lossless WAV or original bitrates?</strong><br>A: No. The browser decodes the uploaded file to 44.1 kHz PCM audio and re-encodes the trimmed selection into a 192 kbps MP3 file using LAME encoding. Lossless inputs (such as WAV) or higher-bitrate MP3/OGG sources are always converted to lossy 192 kbps MP3 rather than copied bit-for-bit losslessly.</p>
-          <p><strong>Q: Are my voice notes or recordings sent to a conversion server?</strong><br>A: No. Waveform rendering, PCM slicing, and MP3 encoding run in your browser memory without uploading the audio file to a backend conversion server.</p>
-          <p><strong>Q: Can I trim WhatsApp OGG/M4A voice notes on mobile?</strong><br>A: Yes, as long as your mobile browser can decode the input codec. Because exported clips always save as standard 192 kbps MP3 files, trimming a WhatsApp voice note is also an easy way to share it on car stereos or editors that do not support OGG Opus.</p>
+          <p><strong>Q: Which audio formats can I upload and trim in this tool?</strong><br>A: The uploader accepts browser-decoded audio formats including <strong>MP3, WAV, OGG, M4A, and AAC</strong>, and exports your trimmed selection as a standard <strong>192 kbps MP3</strong> clip.</p>
+          <p><strong>Q: Is my audio uploaded to any server when I trim it?</strong><br>A: No. Audio decoding via Web Audio API, waveform rendering, PCM slicing, and LAME MP3 encoding run directly inside your browser so your recordings stay on your device without uploading to a conversion server. Normal website assets and analytics may still load.</p>
+          <p><strong>Q: Will trimming an audio clip change lossless WAV quality?</strong><br>A: Because all exported clips are decoded to 44.1 kHz PCM and re-encoded as 192 kbps MP3, lossless WAV inputs or higher-bitrate tracks are converted to lossy 192 kbps MP3 rather than copied losslessly—though the clean 192 kbps output sounds crisp without watermarks or distortion.</p>
+          <p><strong>Q: How can I create a custom ringtone or short podcast intro clip?</strong><br>A: Upload your audio track above, drag the blue waveform handles around the 15–30 second highlight you want, click <strong>Play Selection</strong> to check your start and end points, and click <strong>Export Selected to MP3</strong> to save it.</p>
         `
       }
     ]
